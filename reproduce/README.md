@@ -8,6 +8,7 @@
 cd reproduce
 r = reproduce_flight(1);                        % Track 1, method of the paper
 r = reproduce_flight(3, 'noise', 5);            % camera noise
+r = reproduce_flight(3, 'color', [0 0 1]);       % blue path
 r = reproduce_flight(3, 'method', 'original');  % earlier colour detection
 ```
 

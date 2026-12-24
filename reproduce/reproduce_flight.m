@@ -7,14 +7,15 @@ function r = reproduce_flight(track, varargin)
 %   r = reproduce_flight(3,'width',0.08)          path width in metres
 %   r = reproduce_flight(3,'yaw',10,'offset',0.03)  start errors: degrees, metres across the path
 %   r = reproduce_flight(1,'altitude',1.0)        flight altitude in metres
+%   r = reproduce_flight(3,'color',[0 0 1])       path colour, RGB from 0 to 1
 %   'seed' sets the sensor noise; the paper uses 10, 20, 30, 40 and 50.
 p = inputParser; addParameter(p,'method','improved'); addParameter(p,'noise',0); addParameter(p,'light',1);
-addParameter(p,'width',0.1); addParameter(p,'yaw',0); addParameter(p,'offset',0); addParameter(p,'altitude',1.1); addParameter(p,'seed',10);
+addParameter(p,'width',0.1); addParameter(p,'yaw',0); addParameter(p,'offset',0); addParameter(p,'altitude',1.1); addParameter(p,'seed',10); addParameter(p,'color',[1 0 0]);
 parse(p,varargin{:}); q = p.Results;
 root = fileparts(fileparts(mfilename('fullpath'))); addpath(fileparts(mfilename('fullpath')));
 files = {'test05.csv','test04.csv','test01.csv','test31.csv'}; tmax = [60 80 100 150];
 a = @(n,v) assignin('base',n,v);
-a('GL',repmat(linspace(1,q.light,160),120,1)); a('SIG',q.noise); a('NSEED',1); a('WID',q.width); a('ALT',q.altitude);
+a('GL',repmat(linspace(1,q.light,160),120,1)); a('SIG',q.noise); a('NSEED',1); a('WID',q.width); a('ALT',q.altitude); a('COL',q.color);
 a('MV',0.001); a('CR',0.0005); a('TN',0.001);
 if strcmp(q.method,'original'), a('TAU',0); a('TLAT',1e9); else, a('TAU',20); a('TLAT',4); end
 prep(root); m = 'flightControlSystem';

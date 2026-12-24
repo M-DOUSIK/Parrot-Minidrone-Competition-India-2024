@@ -1,6 +1,6 @@
 function wp = set_track(csv,root,color)
 % Same geometry as utilities/drone_track_builder.mlapp (Update Virtual World), without the app window
-if nargin<3, color=[1 0 0]; end
+if nargin<3, if evalin('base','exist(''COL'',''var'')'), color=evalin('base','COL'); else, color=[1 0 0]; end, end
 wp=csvread(csv); w=evalin('base','WID'); n=size(wp,1); ext=[];
 for j=1:n-1
     u=(wp(j+1,:)-wp(j,:))/norm(wp(j+1,:)-wp(j,:)); ext=[ext; wp(j,:)-u*w/2; wp(j+1,:)+u*w/2]; %#ok<AGROW>
