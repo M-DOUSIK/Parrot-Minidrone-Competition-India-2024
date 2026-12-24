@@ -68,6 +68,9 @@ Using only the downward-facing camera, the drone must:
 4. Run the simulation and watch the drone in the 3D visualiser.
 5. To study or change the algorithm, open **`controller/flightControlSystem.slx`**.
 
+### Repeat the flights of the paper
+The folder [`reproduce/`](reproduce/README.md) contains the scripts and the improved colour detection used in our paper. They were tested in MATLAB R2024b.
+
 ## Competition Guidelines
 
 The official rules and the scoring are in [`mathworks-minidrone-competition-guidelines.pdf`](mathworks-minidrone-competition-guidelines.pdf).

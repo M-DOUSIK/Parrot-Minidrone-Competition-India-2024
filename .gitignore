@@ -11,3 +11,9 @@ work/
 # OS
 .DS_Store
 Thumbs.db
+
+# Created by reproduce/
+wk/
+*.slx.r20*
+support/arena.wrl.bak
+support/arena.wrl.thumbnail.png
