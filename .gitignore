@@ -17,3 +17,7 @@ wk/
 *.slx.r20*
 support/arena.wrl.bak
 support/arena.wrl.thumbnail.png
+
+# Working copies of the comparison
+wk_compare/
+arena_anim_*.tif

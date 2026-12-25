@@ -69,7 +69,7 @@ Using only the downward-facing camera, the drone must:
 5. To study or change the algorithm, open **`controller/flightControlSystem.slx`**.
 
 ### Repeat the flights of the paper
-The folder [`reproduce/`](reproduce/README.md) contains the scripts and the improved colour detection used in our paper. They were tested in MATLAB R2024b.
+The folder [`reproduce/`](reproduce/README.md) contains the scripts and the improved colour detection used in our paper, the comparison with five other steering methods and the measurement of the computing time. They were tested in MATLAB R2024b.
 
 ## Competition Guidelines
 
